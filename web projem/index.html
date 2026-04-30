@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorika Aksesuar | El Yapımı Boncuk Tasarımları</title>
+    <link rel="icon" href="taki.jpg.jpeg" type="image/jpeg">
+    <style>
+        /* Slider Container ve Oklar için CSS */
+        .slider-wrapper {
+            position: relative;
+            max-width: 1000px; /* Yatay (landscape) ve üst tarafı kapsayacak estetik görünüm için genişletildi */
+            width: 95%; /* Mobilde ekrandan taşmaması için oran eklendi */
+            margin: 20px auto 0;
+        }
+        .scroll-gallery {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 0; /* Gölge için üst/alt boşluk */
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox için kaydırma çubuğunu gizler */
+        }
+        .scroll-gallery::-webkit-scrollbar {
+            display: none; /* Chrome ve Safari için kaydırma çubuğunu gizler */
+        }
+        .gallery-item {
+            flex: 0 0 100%; /* Ekranda sadece 1 tane göster */
+            height: 550px; /* Yatay dikdörtgen estetiğine uygun ferah bir yükseklik */
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            scroll-snap-align: center;
+            -webkit-user-drag: none; /* Mobilde resme basılı tutup çekme (sürükleme) problemini çözer */
+            pointer-events: none; /* Mobilde dokunmatik ekran kaydırma karmaşasını önler */
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #433422;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        .slider-arrow:hover {
+            background-color: #fff;
+        }
+        .slider-arrow.prev { left: 10px; }
+        .slider-arrow.next { right: 10px; }
+        
+        /* Noktalar (Dots) için CSS */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background-color: #d4b483;
+            transform: scale(1.2);
+        }
+        .category-card {
+            border: 1px solid #d4b483;
+            padding: 20px;
+            border-radius: 15px;
+            background: white;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Üst Kısım (Header) ve Logo İçin Düzenlemeler */
+        .main-header {
+            padding: 40px; 
+            border-bottom: 2px solid #d4b483; 
+            position: relative;
+        }
+        .main-logo {
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            width: 150px; 
+            border-radius: 15px;
+        }
+
+        /* Telefonlar ve Dar Ekranlar (Mobil Uyumluluk - Responsive) */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 20px 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .main-logo {
+                position: static; /* Mobilde logoyu yazıların üstünden alıp düzenli bir şekilde hizalar */
+                width: 110px;
+                margin-bottom: 10px;
+            }
+            .gallery-item {
+                height: 380px; /* Telefon ekranlarına daha estetik sığması için yüksekliği daraltıldı */
+            }
+        }
+    </style>
+</head>
+<body style="background-color: #fffaf1; font-family: sans-serif; color: #433422; text-align: center; margin: 0;">
+    <header class="main-header">
+        <img src="taki.jpg.jpeg" alt="Dorika Logo" class="main-logo">
+        <h1>Dorika Aksesuar</h1>
+        <p><i>Sana Özel, El Emeği Işıltılar</i></p>
+        
+        <div class="slider-wrapper">
+            <button class="slider-arrow prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-arrow next" onclick="moveSlide(1)">&#10095;</button>
+            
+            <div class="scroll-gallery" id="gallery">
+                <img src="anasayfa.jpeg" alt="Dorika Ana Sayfa 1" class="gallery-item">
+                <img src="anasayfa2.jpeg" alt="Dorika Ana Sayfa 2" class="gallery-item">
+                <video src="video1.MP4" autoplay loop muted playsinline class="gallery-item"></video>
+                <video src="video2.MP4" autoplay loop muted playsinline class="gallery-item"></video>
+                <video src="video3.MP4" autoplay loop muted playsinline class="gallery-item"></video>
+            </div>
+            
+            <div class="slider-dots" id="dots-container"></div>
+        </div>
+    </header>
+
+    <main style="padding: 50px;">
+        <section>
+            <h2>Renkli Boncuk Dünyasına Hoş Geldin!</h2>
+            <p>Özenle seçilmiş Dorika boncuklarıyla hazırladığım kolyeler, bileklikler ve telefon askıları burada.</p>
+            <a href="koleksiyon.html" style="background-color: #d4b483; color: white; padding: 15px 30px; border: none; border-radius: 25px; cursor: pointer; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="taki.jpg.jpeg" alt="İkon" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                Yeni Koleksiyonu Gör
+            </a>
+        </section>
+
+        <section style="margin-top: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+            <a href="bileklikler.html" class="category-card">
+                <h3>Boncuklu Bileklikler</h3>
+                <p>Doğal taş ve kristal detaylı.</p>
+            </a>
+            <a href="kolyeler.html" class="category-card">
+                <h3>Özel Tasarım Kolyeler</h3>
+                <p>Sadece sana özel, eşsiz dizimler.</p>
+            </a>
+            <a href="kupeler.html" class="category-card">
+                <h3>Zarif Küpeler</h3>
+                <p>Yüzünüze ışıltı katacak el işi tasarımlar.</p>
+            </a>
+        </section>
+    </main>
+
+    <footer style="margin-top: 50px; padding: 20px; background-color: #f4e9d6;">
+        <p>&copy; 2025 Dorika Aksesuar - Sevgiyle Yapıldı.</p>
+    </footer>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const dotsContainer = document.getElementById('dots-container');
+        const items = document.querySelectorAll('.gallery-item');
+        
+        // 1. Fotoğraf/video sayısı kadar nokta (dot) oluştur
+        items.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active'); // İlk noktanın ışığını yak
+            dot.onclick = () => {
+                items[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            };
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        // 2. Oklarla sağa/sola kaydırma işlemi
+        function moveSlide(direction) {
+            let currentIndex = 0;
+            dots.forEach((dot, index) => {
+                if (dot.classList.contains('active')) currentIndex = index;
+            });
+            
+            let nextIndex = currentIndex + direction;
+            if (nextIndex < 0) nextIndex = items.length - 1; // En baştan geri gidilirse sona sar
+            if (nextIndex >= items.length) nextIndex = 0; // En sondan ileri gidilirse başa sar
+            
+            items[nextIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // 3. Noktaların 1. fotoğrafta 1. nokta, 2. fotoğrafta 2. nokta olacak şekilde kesin yanması
+        gallery.addEventListener('scroll', () => {
+            // Aradaki 20px'lik boşluğu (gap) tam genişliğe dahil ederek kesin pozisyon hesaplıyoruz
+            const itemFullWidth = gallery.clientWidth + 20;
+            const activeIndex = Math.round(gallery.scrollLeft / itemFullWidth);
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === activeIndex);
+            });
+        });
+    </script>
+</body>
+</html>
